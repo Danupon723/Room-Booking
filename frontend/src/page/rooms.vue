@@ -1,14 +1,3 @@
-<script setup>
-import ApiTable from '../components/ApiTable.vue'
-
-const headers = [
-  { title: 'ห้อง', key: 'number' },
-  { title: 'ประเภท', key: 'type' },
-  { title: 'ราคา/คืน', key: 'price' },
-  { title: 'สถานะ', key: 'status' },
-]
-</script>
-
 <template>
-  <ApiTable title="จัดการห้อง" url="/api/rooms" :headers="headers" />
+  <ApiTable title="จัดการห้อง" url="/api/rooms" :columns="{ number: 'ห้อง', type: 'ประเภท', price: 'ราคา/คืน', status: 'สถานะ' }" />
 </template>

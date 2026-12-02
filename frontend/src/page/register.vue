@@ -1,51 +1,33 @@
+<template>
+  <v-container class="d-flex align-center justify-center h-screen">
+    <v-card width="400" title="สมัครสมาชิก">
+      <v-form class="pa-4" @submit.prevent="register">
+        <v-text-field v-model="form.name" label="ชื่อ" required />
+        <v-text-field v-model="form.email" type="email" label="อีเมล" required />
+        <v-text-field v-model="form.password" type="password" label="รหัสผ่าน (อย่างน้อย 8 ตัว)" required minlength="8" />
+        <v-text-field v-model="form.confirm" type="password" label="ยืนยันรหัสผ่าน" required :rules="[matches]" />
+        <v-btn type="submit" color="primary" block :loading="busy">สมัครสมาชิก</v-btn>
+        <p class="text-center mt-4">มีบัญชีแล้ว? <router-link to="/">เข้าสู่ระบบ</router-link></p>
+      </v-form>
+    </v-card>
+  </v-container>
+</template>
+
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
-import { errorText } from '../api'
+import { send, busy } from '../api'
 
 const router = useRouter()
-const form = ref({ name: '', email: '', password: '', confirm: '' })
-const loading = ref(false)
-const error = ref('')
-
-const required = (v) => !!v || 'กรุณากรอกข้อมูล'
-const minLength = (v) => v.length >= 8 || 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร'
+const form = ref({})
 const matches = (v) => v === form.value.password || 'รหัสผ่านไม่ตรงกัน'
 
-async function submit(event) {
+async function register(event) {
   if (!(await event).valid) return
-  loading.value = true
-  error.value = ''
-  try {
-    const { name, email, password } = form.value
-    // สมัครเองได้แค่ guest เสมอ (admin/staff สร้างโดย admin) backend ต้องบังคับ role นี้ซ้ำด้วย
-    await axios.post('/api/register', { name, email, password, role: 'guest' })
-    router.push({ path: '/', query: { registered: '1' } })
-  } catch (err) {
-    error.value = errorText(err)
-  } finally {
-    loading.value = false
-  }
+  const { name, email, password } = form.value
+  // สมัครเองได้แค่ guest (backend บังคับซ้ำ)
+  const ok = await send(() => axios.post('/api/register', { name, email, password, role: 'guest' }), 'สมัครสมาชิกสำเร็จ กรุณาเข้าสู่ระบบ')
+  if (ok) router.push('/')
 }
 </script>
-
-<template>
-  <v-container class="fill-height justify-center">
-    <v-card width="400" title="สมัครสมาชิก">
-      <v-form @submit.prevent="submit">
-        <v-card-text>
-          <v-alert v-if="error" type="error" variant="tonal" class="mb-4" :text="error" />
-          <v-text-field v-model="form.name" label="ชื่อ" :rules="[required]" />
-          <v-text-field v-model="form.email" type="email" label="อีเมล" :rules="[required]" />
-          <v-text-field v-model="form.password" type="password" label="รหัสผ่าน" :rules="[required, minLength]" />
-          <v-text-field v-model="form.confirm" type="password" label="ยืนยันรหัสผ่าน" :rules="[required, matches]" />
-          <v-btn type="submit" color="primary" block :loading="loading">สมัครสมาชิก</v-btn>
-        </v-card-text>
-      </v-form>
-      <v-card-text class="text-center">
-        มีบัญชีแล้ว? <router-link to="/">เข้าสู่ระบบ</router-link>
-      </v-card-text>
-    </v-card>
-  </v-container>
-</template>
