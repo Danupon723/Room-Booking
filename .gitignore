@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+
+# secrets and local database
+.env
+.env.*
+!.env.example
+backend/data/
+*.db
