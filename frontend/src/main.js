@@ -6,14 +6,7 @@ import '@mdi/font/css/materialdesignicons.css'
 import router from './router'
 import { setupAxios } from './api'
 import App from './App.vue'
-import ApiTable from './components/ApiTable.vue'
-import DateRangeDialog from './components/DateRangeDialog.vue'
 
 setupAxios()
 
-createApp(App)
-  .use(createVuetify({ components }))
-  .use(router)
-  .component('ApiTable', ApiTable) // ใช้ได้ทุกหน้าโดยไม่ต้อง import
-  .component('DateRangeDialog', DateRangeDialog)
-  .mount('#app')
+createApp(App).use(createVuetify({ components })).use(router).mount('#app')

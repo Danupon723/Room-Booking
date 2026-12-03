@@ -41,3 +41,16 @@ export function setupAxios() {
     return config
   })
 }
+
+// ---------- ตาราง: ดึงรายการจาก url + สร้าง headers จาก { ฟิลด์: 'หัวคอลัมน์' } ----------
+export const cols = (columns) => Object.entries(columns).map(([key, title]) => ({ key, title }))
+
+export function useList(url) {
+  const items = ref([])
+  const loading = ref(true)
+  axios.get(url).then((res) => {
+    items.value = res.data
+    loading.value = false
+  })
+  return { items, loading }
+}

@@ -1,18 +1,23 @@
 <template>
-  <ApiTable
-    title="เช็คอิน/เช็คเอาท์"
-    url="/api/bookings"
-    :columns="{ room: 'ห้อง', guestName: 'ผู้จอง', checkIn: 'เช็คอิน', checkOut: 'เช็คเอาท์', status: 'สถานะ', actions: 'จัดการ' }"
-  >
-    <template #item.actions="{ item }">
-      <v-btn v-if="next[item.status]" color="primary" size="small" @click="advance(item)">{{ next[item.status].label }}</v-btn>
-    </template>
-  </ApiTable>
+  <v-container>
+    <h2 class="text-h5 mb-4">เช็คอิน/เช็คเอาท์</h2>
+    <v-data-table
+      :headers="cols({ room: 'ห้อง', guestName: 'ผู้จอง', checkIn: 'เช็คอิน', checkOut: 'เช็คเอาท์', status: 'สถานะ', actions: 'จัดการ' })"
+      :items
+      :loading
+    >
+      <template #item.actions="{ item }">
+        <v-btn v-if="next[item.status]" color="primary" size="small" @click="advance(item)">{{ next[item.status].label }}</v-btn>
+      </template>
+    </v-data-table>
+  </v-container>
 </template>
 
 <script setup>
 import axios from 'axios'
-import { send } from '../api'
+import { cols, useList, send } from '../api'
+
+const { items, loading } = useList('/api/bookings')
 
 // สถานะปัจจุบัน -> ปุ่มที่กดได้ และสถานะถัดไป
 const next = {
