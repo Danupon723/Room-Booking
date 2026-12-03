@@ -45,7 +45,6 @@ router.push('/app')
 router.beforeEach ตรวจ: มี token? role เข้าหน้านี้ได้?
 dashborad.vue สร้างเมนูจาก menuItems() ตาม role
 ทุก request ต่อจากนี้ axios แนบ "Authorization: Bearer <token>" ให้เอง
-ถ้า backend ตอบ 401 (token หมดอายุ) -> clearSession() แล้วกลับหน้า /
 ```
 
 ---
@@ -73,11 +72,10 @@ dashborad.vue สร้างเมนูจาก menuItems() ตาม role
 
 1. **session**: `getToken`, `getRole`, `saveSession`, `clearSession`, `canAccess(roles)`
    - `canAccess` คืน true เมื่อหน้านั้นไม่กำหนด roles หรือ role เราอยู่ในรายการ
-2. **แจ้งเตือน + เรียก API**: `toast`, `busy`, `errorText`, `send(call, successMessage)`
+2. **แจ้งเตือน + เรียก API**: `toast`, `busy`, `send(call, successMessage)`
    - `send` คือ pattern หลักของทั้งแอป: ตั้ง `busy` → เรียก API → สำเร็จแจ้งเขียว / พลาดแจ้งแดง → คืน true/false
-3. **axios interceptors** ใน `setupAxios(router)`
+3. **axios interceptor** ใน `setupAxios()`
    - request: แนบ `Authorization: Bearer <token>` ทุกครั้ง
-   - response: ถ้าได้ 401 → `clearSession()` แล้ว `router.push('/')`
 
 - **แบบฝึก:** เขียน `send` จากความจำให้ได้ก่อนไปขั้นต่อไป (try / catch / finally)
 - **ถามตัวเอง:** ถ้าแก้ role ใน localStorage เป็น admin เองจะเข้าหน้า admin ได้ไหม แล้วดูข้อมูลได้ไหม
@@ -134,11 +132,11 @@ dashborad.vue สร้างเมนูจาก menuItems() ตาม role
 ## ขั้นที่ 5: ตารางข้อมูล (ใช้ในเกือบทุกหน้า)
 
 ### 5.1 `src/components/ApiTable.vue` (43 บรรทัด) ⭐ ไฟล์ที่ต้องเข้าใจจริง
-- **ทำอะไร:** รับ `title`, `url`, `columns` → ดึงข้อมูล `GET url` ตอนเปิดหน้า → แสดง loading / error + ปุ่มลองใหม่ / ตาราง
+- **ทำอะไร:** รับ `title`, `url`, `columns` → ดึงข้อมูล `GET url` ตอนเปิดหน้า → แสดง loading / ตาราง
 - **ต้องจำ:**
   - `columns` เป็น object `{ ชื่อฟิลด์: 'หัวคอลัมน์' }` แล้วแปลงเป็น `headers` ของ `v-data-table` ด้วย `Object.entries(...).map(...)`
     (คอลัมน์ชื่อ `actions` ตั้งให้เรียงลำดับไม่ได้)
-  - `defineProps`, `onMounted(load)`, `loading`/`error`/`items`
+  - `defineProps`, `onMounted(load)`, `loading`/`items`
   - `#item.status` แสดงสถานะเป็น chip สี
   - `v-for="(_, name) in $slots"` = ส่ง slot ที่หน้าแม่ใส่มา ต่อให้ `v-data-table`
     (ทำให้หน้าแม่เขียน `<template #item.actions>` เพิ่มปุ่มได้)
@@ -164,7 +162,6 @@ dashborad.vue สร้างเมนูจาก menuItems() ตาม role
 - **ต้องจำ:**
   - `defineModel` = เปิด/ปิด dialog ด้วย `v-model` จากหน้าแม่
   - `watch(open, ...)` = ทุกครั้งที่เปิด ให้คัดลอกวันจาก `initial` มาใส่ฟอร์ม
-  - `computed error` = เช็คเอาท์ต้องอยู่หลังเช็คอิน
   - `$emit('save', { ...form })` = ส่งวันที่กลับให้หน้าแม่บันทึก
 - **ถามตัวเอง:** ทำไมคัดลอก `{ ...form }` ไม่ส่ง `form` ตรง ๆ
 

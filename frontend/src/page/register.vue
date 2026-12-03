@@ -4,7 +4,7 @@
       <v-form class="pa-4" @submit.prevent="register">
         <v-text-field v-model="form.name" label="ชื่อ" required />
         <v-text-field v-model="form.email" type="email" label="อีเมล" required />
-        <v-text-field v-model="form.password" type="password" label="รหัสผ่าน (อย่างน้อย 8 ตัว)" required minlength="8" />
+        <v-text-field v-model="form.password" type="password" label="รหัสผ่าน" required />
         <v-text-field v-model="form.confirm" type="password" label="ยืนยันรหัสผ่าน" required :rules="[matches]" />
         <v-btn type="submit" color="primary" block :loading="busy">สมัครสมาชิก</v-btn>
         <p class="text-center mt-4">มีบัญชีแล้ว? <router-link to="/">เข้าสู่ระบบ</router-link></p>

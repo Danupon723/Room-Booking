@@ -9,7 +9,7 @@ import App from './App.vue'
 import ApiTable from './components/ApiTable.vue'
 import DateRangeDialog from './components/DateRangeDialog.vue'
 
-setupAxios(router)
+setupAxios()
 
 createApp(App)
   .use(createVuetify({ components }))

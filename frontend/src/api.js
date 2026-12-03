@@ -19,9 +19,6 @@ export const toast = ref({ show: false })
 export const busy = ref(false) // กำลังส่งข้อมูล (ใช้กับ :loading ของปุ่ม)
 const notify = (text, color = 'success') => (toast.value = { show: true, text, color })
 
-export const errorText = (err) =>
-  err.response?.data?.message || (err.response ? 'เกิดข้อผิดพลาด กรุณาลองใหม่' : 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้')
-
 // เรียก API แล้วแจ้งผล คืน true เมื่อสำเร็จ
 export async function send(call, successMessage) {
   busy.value = true
@@ -30,24 +27,17 @@ export async function send(call, successMessage) {
     if (successMessage) notify(successMessage)
     return true
   } catch (err) {
-    notify(errorText(err), 'error')
+    notify(err.response?.data?.message || 'เกิดข้อผิดพลาด', 'error')
     return false
   } finally {
     busy.value = false
   }
 }
 
-// แนบ token ทุก request และ logout เมื่อได้ 401
-export function setupAxios(router) {
+// แนบ token ทุก request
+export function setupAxios() {
   axios.interceptors.request.use((config) => {
     if (getToken()) config.headers.Authorization = `Bearer ${getToken()}`
     return config
-  })
-  axios.interceptors.response.use(null, (err) => {
-    if (err.response?.status === 401 && getToken()) {
-      clearSession()
-      router.push('/')
-    }
-    return Promise.reject(err)
   })
 }

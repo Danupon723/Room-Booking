@@ -22,7 +22,6 @@ npm run reset-db   # ลบฐานข้อมูล (หยุดเซิร
 ## API
 
 ทุก endpoint ยกเว้น register/login ต้องส่ง `Authorization: Bearer <token>`
-error ตอบกลับเป็น `{ message }`
 
 | Method | Path | สิทธิ์ | หมายเหตุ |
 |---|---|---|---|
@@ -30,11 +29,7 @@ error ตอบกลับเป็น `{ message }`
 | POST | /api/login | ทุกคน | คืน `{ token, role, name }` token อายุ 8 ชม. |
 | GET | /api/rooms | login แล้ว | guest เห็นเฉพาะห้องที่เปิดให้จอง |
 | GET | /api/bookings | login แล้ว | guest เห็นของตัวเอง, staff/admin เห็นทั้งหมด |
-| POST | /api/bookings | guest | `{ roomId, checkIn, checkOut }` ตรวจวันซ้อนกัน |
+| POST | /api/bookings | guest | `{ roomId, checkIn, checkOut }` |
 | PUT | /api/bookings/:id | เจ้าของ / staff / admin | `{ checkIn, checkOut }` หรือ `{ status }` |
 | GET | /api/staff | admin | |
 | GET | /api/reports | admin | สรุปต่อห้อง: การจอง คืน รายได้ |
-
-การเปลี่ยนสถานะที่อนุญาต
-- guest: ยืนยันแล้ว → ยกเลิกแล้ว
-- staff/admin: ยืนยันแล้ว → เช็คอินแล้ว / ยกเลิกแล้ว, เช็คอินแล้ว → เสร็จสิ้น
