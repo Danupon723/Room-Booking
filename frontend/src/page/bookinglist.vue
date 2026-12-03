@@ -36,6 +36,6 @@ const form = ref({})
 
 async function book() {
   const ok = await send(() => axios.post('/api/bookings', { roomId: room.value.id, ...form.value }), 'จองห้องเรียบร้อย')
-  if (ok) router.push('/app/my-bookings')
+  if (ok) router.push('/app/myBookings')
 }
 </script>

@@ -46,7 +46,7 @@ main.js          สร้างแอป + ติดตั้ง Vuetify, route
 4. **ตาราง**: `useList(url)` ดึงข้อมูลคืน `{ items, loading }`, `cols({ ฟิลด์: 'หัวคอลัมน์' })` แปลงเป็น headers ของ `v-data-table`
 
 ### `src/router.js`
-- `page(file)` = lazy import, `child(...)` = route ลูกพร้อม `meta` (ใช้ทั้งกันสิทธิ์และสร้างเมนู)
+- `page(file)` = lazy import, `appPages` = ตารางหน้า (ไฟล์, ชื่อเมนู, ไอคอน, roles) แปลงเป็น route ลูกพร้อม `meta` (ใช้ทั้งกันสิทธิ์และสร้างเมนู)
 - `beforeEach`: (1) หน้า public ถ้า login แล้วไป `/app` (2) ยังไม่ login กลับ `/` (3) role ไม่ตรงไป `/app`
 - เพิ่มหน้าใหม่ = แก้ 2 ไฟล์ (router.js + ไฟล์หน้า)
 
@@ -72,7 +72,7 @@ const { items, loading } = useList('/api/rooms')
 
 ## ขั้นที่ 6: หน้าที่มีปุ่มจัดการ
 - `checkin.vue`: object `next` บอกว่าสถานะนี้กดปุ่มอะไรและเปลี่ยนเป็นอะไร (`ยืนยันแล้ว → เช็คอินแล้ว → เสร็จสิ้น`)
-- `bookinglist.vue`: กด "จอง" → เปิด `v-dialog` กรอกวัน → `POST /api/bookings` → ไปหน้า my-bookings
+- `bookinglist.vue`: กด "จอง" → เปิด `v-dialog` กรอกวัน → `POST /api/bookings` → ไปหน้า myBookings
 - `myBookings.vue`: `update(item, changes, message)` เรียก `PUT /api/bookings/:id` แล้ว `Object.assign(item, changes)` อัปเดตแถวโดยไม่โหลดใหม่ ใช้ทั้งแก้วันที่และยกเลิก
 
 ---
